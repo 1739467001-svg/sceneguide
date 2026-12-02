@@ -1722,6 +1722,10 @@ ${JSON.stringify(
           <h3 class="panel-title">本次支付账单</h3>
           <span class="tag cyan">生产环境</span>
         </div>
+        <div class="notice notice-blue" style="margin-bottom:14px">
+          <b>第一次使用 Agent 支付？</b>需先在<b>支付宝 App</b> 开通 <b>AI 钱包 / Agent 支付</b>，
+          已经开通可忽略。官方流程要求由你本人或你的 Agent 确认付款，<b>本页不会代付真实资金</b>。
+        </div>
         <dl class="kv">
           <dt>商品</dt><dd>${esc(j.goods_name ?? '—')}</dd>
           <dt>金额</dt><dd><b>¥${esc(j.amount ?? '—')}</b></dd>
