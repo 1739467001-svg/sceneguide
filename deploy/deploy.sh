@@ -83,7 +83,7 @@ if [[ "$TARGET" == "sg60" || "$TARGET" == "aliyun" ]]; then
   done
   if [[ -n "$OK" ]]; then
     echo "✓ 发布成功"
-    echo "  公网验收：BASE_URL=https://121.43.80.231/sceneguide bash scripts/verify.sh（92 项）"
+    echo "  公网验收：BASE_URL=https://121.43.80.231/sceneguide bash scripts/verify.sh（93 项）"
     echo "  回滚：ssh ${HOST} 'cd ${APP_DIR} && cp app/app.bak-<date>.tar.gz app/ && docker compose up -d --force-recreate'"
 
     # ── 5.5 环境闸门：切生产后自检（沙箱部署则只提示不阻塞）──

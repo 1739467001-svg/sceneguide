@@ -12,7 +12,7 @@
 | 项 | 状态 |
 |---|---|
 | 自动化测试 | ✅ **540/540 通过**（`npm test`：smoke 70 + test-deep 276 + test-deep2 145 + test-http 49） |
-| 端到端验收 | ✅ **92 项**（`bash scripts/verify.sh`，含 MCP Agent 链路、买家账户中心与用量结算单） |
+| 端到端验收 | ✅ **93 项**（`bash scripts/verify.sh`，含 MCP Agent 链路、买家账户中心与用量结算单） |
 | 官方沙箱端到端联调 | ✅ **通过** —— 官方脚本输出「AI 按量付费沙箱服务端联调通过」 |
 | 浏览器端一键支付 | ✅ 页面里点一下即可走完 402 → 沙箱收银 → 履约 → 交付 |
 | 真实订单 | ✅ 已产生多笔 `PAID / FULFILLED` 订单（trade_no `...21371` / `...21374`） |
@@ -152,7 +152,7 @@ bash scripts/verify.sh                       # 默认 http://127.0.0.1:3000
 BASE_URL=https://your-domain bash scripts/verify.sh
 ```
 
-覆盖 92 项：服务可达性、402 支付挑战与 `Payment-Needed` 解码、真实支付与交付、
+覆盖 93 项：服务可达性、402 支付挑战与 `Payment-Needed` 解码、真实支付与交付、
 幂等履约、计量维度、场景数据真实性与 OSM 归属、协议快照、**MCP 发现能力**、
 **研学任务链路（含打卡顺序核验与「完成才发证」）**、站点资源完整性。
 
@@ -270,7 +270,7 @@ scene-guide/
 │   ├── invites.json          # 种子渠道码（bootstrap 时灌入归因库）
 │   └── production.template.json  # 生产配置模板（复制为 production.json 后填真值）
 ├── scripts/                  # 43 个脚本，完整索引见 scripts/README.md
-│   ├── verify.sh             # 端到端验收总入口（92 项，需本地服务）——人类入口，稳定路径
+│   ├── verify.sh             # 端到端验收总入口（93 项，需本地服务）——人类入口，稳定路径
 │   ├── db-check.mjs          # 两库体检（可进 CI/监控）
 │   ├── test/                 # 4 套自动化测试，npm test 一次跑完（562 项）
 │   ├── verify/               # 10 个验收子脚本（被 verify.sh 调用）

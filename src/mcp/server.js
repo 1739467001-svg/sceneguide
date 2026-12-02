@@ -173,7 +173,9 @@ export function createMcpHandler({ listScenes, answerGuide, createQuest, measure
             type: 'text',
             text:
               `订单 ${outTradeNo} 的用量结算单（${body.sign_type} 签名）。\n`
-              + '核验方法：保存 seller_public_key 为 PEM，signature 用 base64 -d 还原为二进制，'
+              + '一条命令核验（零依赖）：\n'
+              + (body.one_command_verify || 'node scripts/verify/verify-settlement.mjs --self-test <结算单URL>')
+              + '\n也可用 openssl：保存 seller_public_key 为 PEM，signature 用 base64 -d 还原，'
               + "然后 printf '%s' '<statement>' | openssl dgst -sha256 -verify seller.pub -signature sig.bin\n"
               + '对 statement 原文任何字段的篡改，验签必然失败——用量数字因此可信。',
           },
@@ -187,6 +189,7 @@ export function createMcpHandler({ listScenes, answerGuide, createQuest, measure
           sign_type: body.sign_type,
           seller_public_key: body.seller_public_key,
           how_to_verify: body.how_to_verify,
+          one_command_verify: body.one_command_verify,
         },
       };
     }

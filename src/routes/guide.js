@@ -1119,7 +1119,12 @@ function sanitizeVerifyError(raw) {
         sign_type: 'RSA2',
         sign_algorithm: 'RSA-SHA256 (PKCS#1 v1.5)',
         seller_public_key: exportSellerPublicKeyPem(config.privateKeyB64),
+        // 一条命令核验（零第三方依赖，只用 Node 内置 crypto）：
+        //   此前只给 openssl 的三步手工方法，真正去验的人太少；
+        //   现在把仓库里的独立验签器直接写进响应，评委复制一条命令即可复演。
+        one_command_verify: `node scripts/verify/verify-settlement.mjs --self-test '${publicBaseUrl(req)}${RESOURCE_PATH.replace('/guide', '/settlement')}/${order.outTradeNo}'`,
         how_to_verify: [
+          '一条命令（推荐）：node scripts/verify/verify-settlement.mjs --self-test <本结算单URL>',
           '1. 保存响应中的 seller_public_key 为 seller.pub（PEM 文件）',
           "2. echo '<signature>' | base64 -d > sig.bin",
           "3. printf '%s' '<statement 原文>' | openssl dgst -sha256 -verify seller.pub -signature sig.bin",

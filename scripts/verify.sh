@@ -881,6 +881,28 @@ else
   grep '✗' /tmp/sg-input.log | sed 's/^/      /'
 fi
 
+# ── 29. 结算单单命令验签器（第三方零依赖复核）────────────────
+# 每笔已支付订单都有 RSA2 签名的用量结算单。此前 how_to_verify 只给
+# 「存三份文件 + openssl」的手工路径，真正去验的人太少。
+# 现在 API/MCP 响应直接带 one_command_verify，指向仓库里的零依赖验签器；
+# 本项验证那个命令**真的能跑通**，而不是写在响应里的一行死命令。
+step "29. 结算单单命令验签（第三方零依赖复核）"
+if [[ -n "${ORDER:-}" ]]; then
+  SETTLE_URL="$BASE/api/v1/settlement/$ORDER"
+  SETTLE_JSON=$("${CURL[@]}" "$SETTLE_URL")
+  ONE_CMD=$(node -e "try{console.log(JSON.parse(process.argv[1]).one_command_verify||'')}catch(e){}" "$SETTLE_JSON")
+  if [[ -z "$ONE_CMD" ]]; then
+    bad "结算单响应缺 one_command_verify——第三方只能走手工 openssl"
+  elif node "$SCRIPT_DIR/verify/verify-settlement.mjs" --self-test "$SETTLE_URL" > /tmp/sg-settle-verify.log 2>&1; then
+    ok "结算单单命令验签通过（RSA2 原文验签 + 篡改必红，见 scripts/verify/verify-settlement.mjs）"
+  else
+    bad "结算单单命令验签失败（node scripts/verify/verify-settlement.mjs --self-test ${SETTLE_URL}）"
+    tail -6 /tmp/sg-settle-verify.log | sed 's/^/      /'
+  fi
+else
+  bad "无已支付订单可验结算单"
+fi
+
 # ── 汇总 ────────────────────────────────────────────────────
 printf '\n%s\n' "────────────────────────────────────────────────────────"
 if [[ $FAIL -eq 0 ]]; then

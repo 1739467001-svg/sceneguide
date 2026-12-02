@@ -16,7 +16,7 @@
 - MCP 发现端点: POST https://121.43.80.231/sceneguide/mcp
   （JSON-RPC 2.0；`tools/list` 暴露 `scene_guide`[annotations.paid=true]、
   `scene_guide_scenes` 与免费的 `scene_guide_settlement` 用量核对工具）
-- 验收: `BASE_URL=https://121.43.80.231/sceneguide bash scripts/verify.sh`（92 项，含真实支付）
+- 验收: `BASE_URL=https://121.43.80.231/sceneguide bash scripts/verify.sh`（93 项，含真实支付）
 
 ## 官方条款（据开放平台《AI收》产品介绍 / 接入准备）
 
@@ -122,7 +122,7 @@ bash scripts/prod/official-buyer-check.sh
 ## 验收（不必相信本文件）
 
 ```bash
-BASE_URL=https://121.43.80.231/sceneguide bash scripts/verify.sh   # 92 项：402 全链路 / 幂等 / 额度 / 打卡 / 归因 / 深层 404
+BASE_URL=https://121.43.80.231/sceneguide bash scripts/verify.sh   # 93 项：402 全链路 / 幂等 / 额度 / 打卡 / 归因 / 深层 404
 node scripts/verify/verify-mcp-flow.mjs      # 21 项：Agent 路径 tools/list → 402 → 沙箱收银 → 交付 → 幂等重放
 node scripts/verify/verify-account-flow.mjs  # 17 项：买家路径 买包 → 转赠 → 兑换 → 余额交付 → 撤销 → 退款回收
 ```
