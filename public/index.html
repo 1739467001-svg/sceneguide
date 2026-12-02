@@ -567,11 +567,22 @@
         它自己发起请求、拿到 402 账单、走官方沙箱收银付款、携 <code>Payment-Proof</code> 重试，
         然后由<b>官方脚本自己</b>校验交付证据。<br />
         官方脚本的结论原文：<b>「AI 按量付费沙箱服务端联调通过」</b>。
-        <br /><b>你自己也能验</b>（只需要装有支付宝官方买方 CLI <code>alipay-bot</code>，
-        不需要我们仓库里的任何东西）——直接让它来买本服务：
-        <br /><code style="display:block;margin:8px 0;padding:10px;background:rgba(0,0,0,.3);border-radius:8px;white-space:pre-wrap;word-break:break-all">alipay-bot 402-buyer-pay --method GET --resource-url 'https://121.43.80.231/sceneguide/api/v1/guide?scene=zjgsu-xiasha&query=%E4%BB%8E%E5%9B%BE%E4%B9%A6%E9%A6%86%E5%88%B0%E8%A1%8C%E6%94%BF%E6%A5%BC%E6%80%8E%E4%B9%88%E8%B5%B0'</code>
-        它会自己拿到 402 账单、引导你在支付宝确认付款、携 <code>Payment-Proof</code> 重试，
-        并把交付结果与 <code>Payment-Validation</code> 回执一并打印出来。
+        <div id="sgBuyerCliSandbox">
+          <br /><b>沙箱演示环境：你自己也能一键验</b>——直接点页面上的
+          「走一遍真实沙箱支付」按钮，就会真实调用支付宝沙箱收银、携 <code>Payment-Proof</code>
+          重试并交付，不需要安装任何 CLI。
+          <br /><span style="font-size:12.5px;color:var(--text-faint)">
+          ⚠️ <code>alipay-bot</code> 是<b>生产买方 CLI</b>，沙箱环境下使用会报
+          <code>SYSTEM_ERROR</code>（2026-12-02 实测）——所以这里不给你一条在沙箱里跑不通的命令。
+          </span>
+        </div>
+        <div id="sgBuyerCliProduction" style="display:none">
+          <br /><b>生产环境：用支付宝官方买方 CLI 一条命令验证</b>（只需装有
+          <code>alipay-bot</code>，不需要我们仓库里的任何东西）：
+          <br /><code style="display:block;margin:8px 0;padding:10px;background:rgba(0,0,0,.3);border-radius:8px;white-space:pre-wrap;word-break:break-all">alipay-bot 402-buyer-pay --method GET --resource-url 'https://121.43.80.231/sceneguide/api/v1/guide?scene=zjgsu-xiasha&query=%E4%BB%8E%E5%9B%BE%E4%B9%A6%E9%A6%86%E5%88%B0%E8%A1%8C%E6%94%BF%E6%A5%BC%E6%80%8E%E4%B9%88%E8%B5%B0'</code>
+          它会自己拿到 402 账单、引导你在支付宝确认付款、携 <code>Payment-Proof</code> 重试，
+          并把交付结果与 <code>Payment-Validation</code> 回执一并打印出来。
+        </div>
         <br />想连我们的验收套件一起跑（需要官方 Skill 与沙箱配置）：
         <code>bash scripts/prod/official-buyer-check.sh</code>
       </div>
@@ -1160,6 +1171,6 @@ fulfill_status: UNFULFILLED ──► PENDING_CONFIRM ──► FULFILLED
 <button class="back-top" id="backTop" aria-label="回到顶部" hidden>↑</button>
 
 <!-- 静态资源带版本号：这个站的 JS 就是作品本体，任何缓存命中都会让评委看到旧版本 -->
-<script src="app.js?v=20261128-pay1"></script>
+<script src="app.js?v=20261202-pay2"></script>
 </body>
 </html>

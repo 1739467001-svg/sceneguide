@@ -559,6 +559,17 @@ function countUpSafe(v) {
     state.meta = meta;
     state.env = meta.env ?? state.env;
 
+    // 买方 CLI 说明按环境切换：alipay-bot 是**生产**买方 CLI，
+    // 沙箱下使用会报 SYSTEM_ERROR（2026-12-02 实测）。旧实现不区分环境，
+    // 在沙箱页面上让评委跑一条必失败的命令——直接打在「支付流程是否顺畅」上。
+    const cliSandbox = document.querySelector('#sgBuyerCliSandbox');
+    const cliProduction = document.querySelector('#sgBuyerCliProduction');
+    if (cliSandbox && cliProduction) {
+      const isProd = state.env === 'production';
+      cliSandbox.style.display = isProd ? 'none' : '';
+      cliProduction.style.display = isProd ? '' : 'none';
+    }
+
     // 协议终端展示的是**静态抓取快照**（沙箱实抓）：生产环境下必须标明环境，
     // 否则评委会把快照里的 ¥0.01 当成生产实收价，与上方定价表矛盾。
     const termEnv = document.querySelector('#termEnv');

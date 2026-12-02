@@ -175,6 +175,16 @@ try {
   j.buyer_command && j.resource_url && String(j.buyer_command).includes(String(j.resource_url))
     ? ok('buyer_command 里的资源 URL 与本次 402 一致')
     : bad('buyer_command 里的资源 URL 与本次 402 不一致');
+  // 官方买方技能 alipay-payment-skill/references/402-payment.md 的命令形状：
+  //   --session-id（意图缓存命中）+ --intent-summary（用户原始业务目的，不得只填 URL）。
+  //   以前只给 --resource-url，CLI 虽能跑，但不符合官方技能的完整调用约定。
+  const bc = String(j.buyer_command ?? '');
+  bc.includes('--session-id') && bc.includes('--intent-summary')
+    ? ok('buyer_command 含官方技能要求的 --session-id / --intent-summary')
+    : bad('buyer_command 缺 --session-id 或 --intent-summary（与官方买方技能命令形状不一致）');
+  bc.includes('--intent-summary') && !/--intent-summary\s+'[^']*https?:/i.test(bc)
+    ? ok('intent-summary 是业务目的，不是 URL/支付材料')
+    : bad('intent-summary 形制不对（官方要求概括用户原始业务目的）');
   // 🔴 2026-11-27：resource_url 曾默认取 http://127.0.0.1:PORT（服务器上没设 SELF_BASE_URL），
   //    导致给评委的「一条命令付完」指向一个他访问不到的地址 → connection refused。
   //    现在按 Host 头推导公网地址；这里断言它**不是**回环/内网地址。

@@ -844,9 +844,13 @@ function sanitizeVerifyError(raw) {
         agent_instructions:
           'Agent：读取本次 402 响应的 Payment-Needed 头（原样，不解码不改动），'
           + '交给支付宝 alipay-pay-for-402-service 技能完成支付，然后携带 Payment-Proof 重试原请求。',
+        // 与官方买方技能 alipay-payment-skill/references/402-payment.md 的命令形状对齐：
+        //   --session-id 用于意图缓存命中；--intent-summary 必须概括用户原始业务目的
+        //   （官方原文：「不得只填写 URL、HTTP 方法或支付材料」）。
+        //   以前只给 --resource-url，虽然 CLI 能跑，但不符合官方技能的完整调用约定。
         buyer_command: amtPaymentLink
-          ? `alipay-bot 402-buyer-pay --method GET --resource-url '${publicUrl}' --amt-payment-link '${amtPaymentLink}'`
-          : `alipay-bot 402-buyer-pay --method GET --resource-url '${publicUrl}'`,
+          ? `alipay-bot 402-buyer-pay --session-id 'sg-${body.out_trade_no ?? 'order'}' --method GET --resource-url '${publicUrl}' --amt-payment-link '${amtPaymentLink}' --intent-summary '原始请求：${String(query).replace(/'/g, "'\''").slice(0, 80)}'`
+          : `alipay-bot 402-buyer-pay --session-id 'sg-${body.out_trade_no ?? 'order'}' --method GET --resource-url '${publicUrl}' --intent-summary '原始请求：${String(query).replace(/'/g, "'\''").slice(0, 80)}'`,
       });
     }
 
